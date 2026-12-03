@@ -21,3 +21,18 @@ jobs:
 
       - name: Run tests
         run: pytest -v
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build Docker image
+        run: docker build -t sensor-api .
+
+      - name: Smoke test the container
+        run: |
+          docker run -d -p 8000:8000 --name sensor sensor-api
+          sleep 3
+          curl --fail localhost:8000/health
