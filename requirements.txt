@@ -3,3 +3,4 @@ uvicorn[standard]
 sqlalchemy
 pytest
 httpx
+psycopg[binary]
