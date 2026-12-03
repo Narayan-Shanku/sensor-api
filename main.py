@@ -8,7 +8,7 @@ from sqlalchemy import create_engine, String, Float, Boolean, DateTime, select
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, Session, sessionmaker
 
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./sensors.db")
-TEMP_THRESHOLD = float(os.getenv("TEMP_THRESHOLD", "99"))
+TEMP_THRESHOLD = float(os.getenv("TEMP_THRESHOLD", "90"))
 Z_LIMIT = 3.0
 
 connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
